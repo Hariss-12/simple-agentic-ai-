@@ -54,6 +54,10 @@ MODEL = "qwen3:latest"
 
 MY_DATA = {
     "name": "Hariss",
+
+
+    "college_name": "VCET",
+
     "course": "Information Technology",
     "year": "2024-2028",
     "skill": "Python",
@@ -745,6 +749,24 @@ def local_api(query):
 
 
         # ====================================================
+        # COLLEGE NAME
+        # ====================================================
+
+        elif query in [
+            "college",
+            "college name",
+            "my college",
+            "my college name",
+            "college_name"
+        ]:
+
+            result = {
+                "college_name":
+                    MY_DATA["college_name"]
+            }
+
+
+        # ====================================================
         # STUDENT NAME
         # ====================================================
 
@@ -969,9 +991,9 @@ tools = [
 
             "description": (
                 "Access the student's private college data. "
-                "Use this tool for attendance, marks, student "
-                "information, total marks, average marks, and "
-                "marks percentage."
+                "Use this tool for college name, attendance, "
+                "marks, student information, total marks, "
+                "average marks, and marks percentage."
             ),
 
             "parameters": {
@@ -986,14 +1008,14 @@ tools = [
 
                         "description": (
                             "The student's data to retrieve. "
-                            "Examples: attendance percentage, "
+                            "Examples: college name, name, course, "
+                            "year, attendance percentage, "
                             "days attended, absent days, "
                             "Python marks, DBMS marks, "
                             "Operating Systems marks, "
                             "Computer Networks marks, "
                             "AI marks, all marks, total marks, "
-                            "average marks, marks percentage, "
-                            "name, course, year."
+                            "average marks, marks percentage."
                         )
                     }
                 },
@@ -1060,6 +1082,7 @@ Use local_api for the student's private college data.
 The Local API contains:
 
 - Student name
+- College name
 - Course
 - Year
 - Skill
@@ -1073,6 +1096,23 @@ The Local API contains:
 - Total marks
 - Average marks
 - Marks percentage
+
+
+============================================================
+COLLEGE NAME
+============================================================
+
+If the user asks:
+
+"What is my college name?"
+
+Use:
+
+local_api
+
+query:
+
+college name
 
 
 ============================================================
